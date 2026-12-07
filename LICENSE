@@ -14,6 +14,7 @@ This repository holds two kinds of material under different terms.
    - the "s" monogram:        src/components/Mark.tsx, public/favicon*,
                               public/apple-touch-icon.png
    - social cards:            public/og/**
+   - film and song excerpts:  public/media/**
    Forking the code is welcome; replace this content with your own.
 
 Third-party material keeps its own license. See THIRD_PARTY_NOTICES.md.

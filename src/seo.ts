@@ -106,14 +106,14 @@ const home: PageSeo = {
 
 const work: PageSeo = {
   path: "/work",
-  title: `work, 2021 to now: six case studies | ${profile.name}`,
+  title: `work, 2021 to now: nine case studies | ${profile.name}`,
   description:
-    "Six product case studies, from fertiliser kiosks across Indonesia to a wiki built on classical texts. Each one splits the work honestly: what a machine did, and what stayed a human decision.",
+    "Nine case studies: products from fertiliser kiosks to a private money book, plus AI films and music. What a machine did, and what stayed a human decision.",
   type: "website",
   card: {
     eyebrow: "casebook",
     title: "work, 2021 to now",
-    subtitle: "six case studies",
+    subtitle: "nine case studies",
     figure: "loop",
   },
   schema: [breadcrumbs([["work", "/work"]])],

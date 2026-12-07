@@ -1,0 +1,81 @@
+{/* TODO: draft copy from the Music Experiment folder, the song notes and measured files; the author to check the voice. */}
+
+export const meta = {
+  title: "music lab",
+  kind: "songs & mixing",
+  tagline: "write it, measure it, rewrite it",
+  summary:
+    "a workflow for making songs with AI and then improving them like a producer: arrangement, stems, voices, mix and master",
+  year: "2026",
+  role: "songwriting, arrangement, mixing",
+  industry: "music",
+  platform: "Suno, Eleven Music, Python, REAPER",
+  art: "musiclab",
+  published: "2026-12-07",
+  order: 8,
+};
+
+## the brief
+
+Getting a song out of a model takes a minute. The first take usually sounds finished and feels flat: everything is loud, so nothing arrives. The work starts there.
+
+## writing the prompt
+
+My usual shape is a duet, a woman singing in English and a man rapping in Indonesian. What works is writing the style as sentences that say who sings what in each section, then one delivery tag per line: male vocal, female vocal, whisper, spoken word. When I change the words of a song that already exists, the new lines have to fit the old rhythm.
+
+## the energy curve
+
+The first take of "Year of More" had a pre-chorus as big as its chorus and a verse close behind. I rewrote the arrangement: no kick under the first verse, a stop before the hook, and the biggest layers saved for the end.
+
+<SongCompare
+  takes={[
+    {
+      name: "year-of-more-v1",
+      label: "first take · loudness range 2.5 LU",
+      loudness: [
+        -14.9, -14.5, -11.2, -11.4, -11.2, -11.4, -10.6, -10.5, -11.0, -9.7, -9.9, -10.0, -10.7,
+        -10.7, -11.5, -11.5, -11.1, -10.4, -9.7, -9.6, -9.7, -9.7, -10.1, -11.8, -10.9, -10.0,
+        -10.0, -9.8, -11.7,
+      ],
+    },
+    {
+      name: "year-of-more-v2",
+      label: "rewrite · loudness range 5.5 LU",
+      loudness: [
+        -19.8, -17.4, -13.9, -13.9, -13.8, -13.9, -12.8, -10.9, -11.5, -9.7, -9.7, -9.7, -9.8,
+        -11.2, -11.4, -10.7, -10.9, -10.8, -9.2, -9.5, -9.2, -10.8, -13.9, -15.2, -13.1, -9.9, -9.3,
+        -9.1, -9.3,
+      ],
+    },
+  ]}
+>
+  loudness of each whole song, four seconds per bar; the players start at 0:24, going into the first
+  chorus.
+</SongCompare>
+
+## stems, voices, mix
+
+For "One Night More" I went past the generated mix. The song is split into stems, the pitch track says who is singing at every moment, and AI voice models re-sing the lines. Their output is blended back with the original singers, which keeps the consonants and the air that conversion tends to lose.
+
+Then an ordinary mix, written as code: equalising and compressing each stem, a rider that holds the voice against the music, space for the chorus while the rap stays close, and a master checked for loudness, peaks and mono.
+
+<AiLoop
+  columns={["the machine", "me"]}
+  flow={["lyrics", "song", "stems", "mix", "master"]}
+  rows={[
+    ["writing", "suggests lines and checks they fit the rhythm", "the subject, the hook and the final words"],
+    ["song", "generates takes from the prompt", "picks one, or sends it back with a sharper brief"],
+    ["mix", "splits stems, converts voices and runs the processing chain", "chooses how much of the original voice stays"],
+    ["master", "measures loudness, true peak and mono safety", "listens, which it can't do"],
+  ]}
+>
+
+An agent can tell me the true peak to a tenth of a decibel and still not know if the chorus gives anyone chills. So it measures and renders versions side by side, and I decide by ear.
+
+</AiLoop>
+
+## what I keep
+
+- **diagnose before regenerating**: a loudness curve says what is wrong more precisely than "make it bigger"
+- **keep the stems**: most fixes don't need a new song
+- **render two, compare**: a blend of 75/25 and one of 60/40 settle an argument faster than a description

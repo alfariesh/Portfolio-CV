@@ -1,5 +1,6 @@
 import type { MDXComponents } from "mdx/types";
 import { AiLoop, Workflow } from "./AiLoop";
+import { Film, SongCompare } from "./Media";
 import { PaperDemo } from "./PaperDemo";
 import { Callout, Heading, ProseLink, Stats } from "./Prose";
 
@@ -12,4 +13,6 @@ export const proseComponents: MDXComponents = {
   Callout,
   PaperDemo,
   Stats,
+  Film,
+  SongCompare,
 };

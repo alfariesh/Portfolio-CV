@@ -15,9 +15,9 @@ export function WorkPage() {
               <span>work, 2021 to now</span>
             </h1>
             <p className="masthead__body">
-              six products, from fertiliser kiosks across Indonesia to a wiki built on classical
-              texts. Each one splits the work honestly: what a machine did, and what stayed a human
-              decision.
+              seven products, from fertiliser kiosks across Indonesia to a wiki built on classical
+              texts, and two creative practices in film and music. Each one splits the work
+              honestly: what a machine did, and what stayed a human decision.
             </p>
           </div>
         </Cell>

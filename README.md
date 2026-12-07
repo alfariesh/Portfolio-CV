@@ -1,7 +1,7 @@
 # salman — portfolio
 
 The portfolio of [Salman Alfariesh](https://salman-alfariesh.alfarieshsalman.workers.dev),
-a product designer and design engineer: six case studies, a handful of notes,
+a product designer and design engineer: nine case studies, a handful of notes,
 and a page that reads like a sheet of paper. The layout is an homage to
 [paper.design](https://paper.design); every illustration is an interactive
 isometric figure drawn with [iso-glow](https://iso-glow.vercel.app).

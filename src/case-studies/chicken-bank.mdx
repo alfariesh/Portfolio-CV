@@ -1,0 +1,77 @@
+{/* TODO: draft copy from the Chicken Bank repo's docs and App Store text; the author to check the voice and add screenshots. */}
+
+export const meta = {
+  title: "Chicken Bank",
+  kind: "private money book",
+  tagline: "say it, snap it, check it, save it",
+  summary:
+    "a money book for iPhone, iPad and Mac that reads typed notes, voice, receipts and statements on the device, and saves nothing until you've checked it",
+  year: "2026",
+  role: "product design, SwiftUI development",
+  industry: "personal finance",
+  platform: "iPhone, iPad & Mac",
+  art: "chickenbank",
+  published: "2026-12-07",
+  order: 0,
+};
+
+## the brief
+
+A money app asks for two things people don't like giving: the effort of writing everything down, and their whole financial life. Chicken Bank tries to ask for less of both. You write down what you spent the way it happened, and it stays on your device: no account, no sign-in, nothing uploaded.
+
+It keeps separate books for personal, household and business money, works offline from the first launch, and speaks English, Arabic, Indonesian and Spanish. The first version has been [on the App Store](https://apps.apple.com/us/app/chicken-bank-budget-tracker/id6814777891) since September 2026.
+
+## the way it happened
+
+Type "lunch 84,000 and a taxi home 32,500" and you get two entries, with payees, amounts and categories. Say it instead, photograph the receipt, or open a PDF statement. On a receipt, the total is told apart from subtotal, tax, tip and change. In a statement, balances stay out of your entries.
+
+Whatever goes in comes back as drafts. That's the rule the whole app is built around: **nothing is added to your book until you save it**. A wrong reading costs a correction, not a wrong balance, and every correction keeps its history.
+
+## pockets, not tables
+
+Wallets are leather pockets, one for each kind of money: cash, bank accounts, savings, cards, loans. Each pocket states what its cards come to together.
+
+The honest part is what it refuses to add up. A pocket holding several currencies says "mixed currencies" instead of a sum or a zero. A card paid past zero shows its credit separately, so it never quietly shrinks what you owe on the others.
+
+## private by design
+
+Amounts, payees and notes are encrypted on the device with a key kept in its keychain. There's an optional app lock, an encrypted backup behind a recovery key only you hold, and CSV export. No analytics, no advertising, no tracking.
+
+<AiLoop
+  columns={["the machine", "me"]}
+  flow={["voice · photo · PDF · text", "on-device reading", "drafts", "your book"]}
+  rows={[
+    [
+      "reading",
+      "Apple's on-device model proposes entries where the device supports it; the app's own rules read everywhere else",
+      "kept every model on the device, so a receipt never has to leave it",
+    ],
+    [
+      "trust",
+      "keeps only the proposals that the words actually support",
+      "decided that AI drafts and explains, and never calculates a balance",
+    ],
+    [
+      "saving",
+      "—",
+      "made review a step you can't skip: a draft isn't an entry until someone saves it",
+    ],
+    [
+      "building",
+      "Claude wrote Swift with me, and audited it with separate agents trying to refute each finding",
+      "set the rules it works under: exact money, history that's never overwritten, and no claim without evidence",
+    ],
+  ]}
+>
+
+AI works at both ends of this one. Inside the app it reads, on your device. Around the app it was my pair while building: twenty days from the first commit to the App Store.
+
+</AiLoop>
+
+## what shipped
+
+- **one app, three devices**: quick capture on iPhone, a roomier layout on iPad, and a sidebar, sortable tables and keyboard shortcuts on Mac
+- **four languages**: English, Arabic, Indonesian and Spanish
+- **free, no account**: the first release leaves out iCloud sync, bank connections and paid plans until each one has earned its place
+
+A money book only works if you trust what's in it. So the machine does the typing, and you keep the last word.
