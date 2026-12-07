@@ -2,9 +2,9 @@
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "salman-alfariesh",
   "compatibility_date": "2026-10-06",
-  // Runs only when nothing in dist/ matches and the request is not a page
-  // navigation (see worker/index.ts). Everything else is served straight from
-  // Cloudflare's asset store: free, unlimited, no Worker invocation.
+  // Runs for /media/*, and when nothing in dist/ matches and the request is not
+  // a page navigation (see worker/index.ts). Everything else is served straight
+  // from Cloudflare's asset store: free, unlimited, no Worker invocation.
   "main": "worker/index.ts",
   "assets": {
     "directory": "./dist",
@@ -13,6 +13,9 @@
     // so an unknown path gets 404.html with a real 404 status, never a soft
     // 404. Headers and caching live in public/_headers.
     "not_found_handling": "404-page",
+    // The film and song excerpts go through the Worker, which answers byte
+    // ranges: the asset store doesn't, and Safari won't play without them.
+    "run_worker_first": ["/media/*"],
   },
   "observability": {
     "enabled": true,

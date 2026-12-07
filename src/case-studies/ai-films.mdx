@@ -1,0 +1,132 @@
+{/* TODO: draft copy from the production folders and session notes; the author to check the voice, add post links, and add contest results once announced. Credit and dollar figures are from late 2026 and some are estimates; keep the word "estimate" where it is. */}
+
+export const meta = {
+  title: "AI films",
+  kind: "short films",
+  tagline: "directed shot by shot, budgeted shot by shot",
+  summary:
+    "a short film and two music videos for the HeyGen and ElevenLabs video contests, kept affordable by drafting cheap, picking a model per shot and fixing in the edit",
+  year: "2026",
+  role: "writing, direction, edit, sound, budget",
+  industry: "film & music video",
+  platform: "16:9 video",
+  art: "films",
+  published: "2026-12-07",
+  order: 7,
+};
+
+## the brief
+
+Video models will happily make a pretty shot. A film needs the same face three shots later, a cut that lands on the beat, and a reason to keep watching. And every attempt costs money, including the bad ones. So the craft is two things at once: make it good, and don't pay twice for it.
+
+<Stats
+  items={[
+    [
+      "$2.57",
+      "to watch the whole short film as a rough cut: 20 low-resolution clips, before any final render",
+    ],
+    ["210", "HeyGen credits for the short film's final clips and retakes, out of 784 on hand"],
+    [
+      "280k→127k",
+      "estimated credits for the music video: everything on the best model, against a shorter cut with a model per shot",
+    ],
+    [
+      "$0.66",
+      "for a 33-second explainer for one of my apps: two images, a voice and three avatar clips",
+    ],
+  ]}
+/>
+
+## cheapest first
+
+Each step is cheaper to redo than the one after it, so mistakes get caught where they cost least.
+
+<Workflow steps={["script", "stills", "animatic", "rough cut", "final clips", "edit"]} />
+
+- **stills before motion**: an image costs a fraction of a clip. I zoom in on hands, faces and props before animating anything
+- **an animatic for free**: stills and dialogue strung together by a script. The short film's draft went from 3:05 to 2:43 there
+- **test one, then batch**: one short clip per model to learn the real price and the failure, then the rest
+- **a yes before spending**: the agent prepares the shot and quotes it; the render runs when I say so
+
+## a model for each job
+
+The best model for every shot is rarely the most expensive one. These were the rates on the music video, in credits per second:
+
+- **avatar model, about 640**: singing and speaking close-ups. Lip-sync lands exactly, but it can't stage action
+- **fast video model, about 1,750**: moving shots. Good motion, weak at lettering, and the sync needs nudging in the edit
+- **premium video model, about 2,750**: the few shots that have to look best
+
+Price is not a promise. The chorus I paid extra for looked best and synced worst: it sang its own phrasing, and I re-timed it line by line.
+
+Stills get the same treatment. For my app videos I compared eight image models on one brief and kept the one that matched the style and left room for text.
+
+## fix it in the edit
+
+A flawed clip is usually a good clip with one problem. Regenerating buys a new set of problems; editing code costs nothing to rerun.
+
+- **a prop changed itself**: a robot on a shelf turned into a different robot, so a crop from the first frame was feathered over the whole shot
+- **handwriting came out garbled**: erased frame by frame in Python
+- **a scene fell flat**: stretched from 2.5 to 4 seconds, with a louder part of the same sound
+- **only two seconds are good**: then two seconds is what the edit uses
+- **the camera ignored the prompt**: the pull-back was done digitally, from a larger frame
+- **text and screens**: drawn in code (HyperFrames, Remotion), never asked of a video model
+
+The tools are Claude Code writing HyperFrames, Remotion, ffmpeg and Python. A change in timing, grade or sound is a re-render, not a purchase.
+
+## recording one
+
+A mother with a year left records 365 videos for her son. The AI she builds keeps the last one locked until he stops asking for it. Just under three minutes, in one painted look across decades of one family. Entered in the HeyGen Video Contest.
+
+<Film name="recording-one" label="excerpt from Recording One, a short film">
+  excerpt: the rule about recording 365. Everything on screen is AI-generated.
+</Film>
+
+Stills in Seedream, a free animatic, a rough cut at 480p, then the final clips in HeyGen Video. The finish is HyperFrames, which means HTML and animation rendered to video: the phone-camera overlay on her recordings, with a battery that drains from the first to the last, the locked list, karaoke subtitles, one grade, and a heart made of dots for the AI, because it needed a face that wasn't a face.
+
+## year of more
+
+An electro-pop music video about trading "someday" for "one more". Entered in the ElevenLabs "Year of More" competition.
+
+<Film name="year-of-more" label="excerpt from the Year of More music video">
+  excerpt: the door opens into the first chorus.
+</Film>
+
+The first plan did not fit the credits I had. The song went from 1:58 to 1:24, which took the footage to generate from 102 seconds to 76, and the first chorus comes back, cropped differently, as the last. Before each render, a check of what would go in: it caught a face too small for the avatar model to sing with, and a lip-sync instruction on a shot of someone's back.
+
+The figure at the top is that cut's shot list. All on the fast model it comes to about 133 thousand credits; with the singing close-ups on the avatar model, about 102 thousand. The 127 thousand above adds a reserve for retries.
+
+## one night more
+
+A 92-second duet between a son on the last train home and the voice of the house waiting for him. The song is mine, made with Suno. Entered in the HeyGen Video Contest.
+
+<Film name="one-night-more" label="excerpt from the One Night More music video">
+  excerpt: the final chorus, as the light comes up.
+</Film>
+
+I cut a 92-second version instead of the whole song, which would have needed about 24 story shots. Most later improvements were edit only: cuts on the beat at 88 BPM, punch-ins that give one clip two framings, a grade for each world, and a click on the exact frame the porch bulb lights.
+
+## what it cost to learn
+
+- **four variations by default**: one batch of character sheets cost about four times what it should have. Now it's one, unless I ask
+- **no location plate**: the lamp post changed design between shots, and several had to be redrawn. Now the place is drawn first
+- **rules read at upload time**: one entry had too much avatar footage for the contest, and needed new shots. Now the rules shape the shot list
+
+<AiLoop
+  columns={["the agent", "me"]}
+  flow={["story", "stills", "animatic", "clips", "edit"]}
+  rows={[
+    ["story", "drafts and pressure-tests the script and shot list", "the idea, the ending, what gets cut"],
+    ["budget", "prices each plan and compares models before running", "what is worth paying for, and the yes"],
+    ["stills", "generates characters and frames", "rejects broken hands, drifting faces and props that change"],
+    ["clips", "wires up approved frames and checks inputs first", "approves renders and judges the takes"],
+    ["edit", "writes the edit as code, measures lip-sync and loudness", "watches and listens, because a number can't tell if a cut works"],
+  ]}
+>
+
+The agent runs the tools and keeps the count; I direct. It can't watch or hear the result the way a person does, so that part stays with me.
+
+</AiLoop>
+
+## the everyday version
+
+The same habits make the short videos for my apps. One narration take with word timestamps drives every caption and cut. An avatar speaks only the lines that need a face, about 12 seconds of a 33-second explainer. Everything else, including the real app screens, is motion graphics in Remotion, and a regrade or a recut reuses the clips already paid for.

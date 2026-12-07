@@ -22,7 +22,7 @@ export const profile = {
   } satisfies Partial<Record<IconName, string>>,
 };
 
-// Case studies on the home page, strongest first; /work lists all six.
+// Case studies on the home page, strongest first; /work lists all nine.
 export const featuredWork = ["rekanesia", "surau", "ipubers"];
 
 // Shown on every page. Every item is a section of the home page, linked as

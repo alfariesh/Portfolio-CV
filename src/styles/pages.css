@@ -266,6 +266,54 @@
   margin-bottom: 0;
 }
 
+/* Excerpts: films and takes of a song (components/prose/Media.tsx). */
+.media {
+  margin-bottom: 32px;
+}
+
+.media__video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border-radius: 6px;
+  background: var(--ink);
+}
+
+.media__caption {
+  margin-top: 10px;
+  color: var(--ink-soft);
+  font-size: 14px;
+  line-height: 22px;
+}
+
+.take {
+  margin-bottom: 24px;
+}
+
+.prose .take__label {
+  margin-bottom: 8px;
+}
+
+.take__bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 72px;
+  margin-bottom: 10px;
+}
+
+.take__bars span {
+  flex: 1;
+  border-radius: 2px 2px 0 0;
+  background: var(--accent);
+}
+
+.take__audio {
+  display: block;
+  width: 100%;
+}
+
 /* Case studies: section titles on the left, text on the right. */
 .prose--split {
   display: grid;
